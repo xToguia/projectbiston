@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Avaliação SAEP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">SAEP <span>Avaliações</span></div>
+    </header>
+
+    <main id="app">
+    <section id="login-screen" class="card">
+        <h2>Acessar Sistema</h2>
+        <form id="login-form">
+            <input type="text" id="login-user" placeholder="Usuário" required>
+            <input type="password" id="login-pass" placeholder="Senha" required>
+            <button type="button" onclick="handleLogin()" class="btn-primary">Entrar</button>
+        </form>
+        <p>Não tem conta? <a href="#" onclick="showScreen('register-screen')">Cadastre-se</a></p>
+    </section>
+
+    <section id="register-screen" class="card hidden">
+        <h2>Criar Conta</h2>
+        <form id="register-form">
+            <input type="text" id="reg-nome" placeholder="Nome Completo">
+            <input type="email" id="reg-email" placeholder="E-mail">
+            <input type="password" id="reg-senha" placeholder="Senha">
+            <button type="button" onclick="handleRegister()" class="btn-primary">Finalizar Cadastro</button>
+        </form>
+        <div id="register-error" style="color: red; font-size: 12px; margin-top: 10px;"></div>
+        <p><a href="#" onclick="showScreen('login-screen')">Voltar para o Login</a></p>
+    </section>
+
+    <section id="test-screen" class="hidden">
+        <div class="test-container">
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress" style="width: 0%;"></div>
+            </div>
+            
+            <div class="question-header">
+                <span class="badge" id="q-number">Questão --</span>
+                <h3 id="q-category">Categoria</h3>
+            </div>
+
+            <div class="question-body">
+                <p id="q-text">Carregando questão...</p>
+                <div id="options-container" class="options">
+                    </div>
+            </div>
+
+            <div class="footer-actions">
+    <button id="btn-prev" class="btn-secondary" onclick="prevQuestion()">Anterior</button>
+    <button id="btn-next" class="btn-success" onclick="nextQuestion()">Salvar e Próxima</button>
+</div>
+        </div>
+    </section>
+</main>
+
+    <script src="script.js"></script>
+</body>
+</html> 
